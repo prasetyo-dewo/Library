@@ -22,11 +22,11 @@ const Login = () => {
       });
 
       const token = res.data.data.token;
+      const user = res.data.data.user;
 
-      // ✅ simpan token
       localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
 
-      // redirect ke home
       navigate("/");
     } catch (error) {
       console.error("Login failed:", error);
